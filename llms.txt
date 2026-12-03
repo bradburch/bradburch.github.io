@@ -14,9 +14,9 @@ Looking for Software Engineer, Full Stack, or Product Engineer roles (selectivel
 
 ## Selected work
 
-- Pawservation booking platform: the multi-tenant, productized version of Brad Paws, the San Francisco pet-care business it grew out of. Stripe Connect payments, 30+ active clients, 60+ bookings a month. Auto-charge happens at most once per stay (a database uniqueness claim before Stripe is called, tested with 20 concurrent writers). Removed the source of 97% of daily database writes.
+- Pawservation booking platform: multi-tenant booking, payments, and AI platform for pet-care businesses, running a live San Francisco pet-care business with 30+ active clients and 60+ bookings a month. Retry-safe card charging (ledger row written before Stripe is called, one idempotency key per stay and amount). Traced 97% of daily database writes to one sync statement and fixed it. Tenant scoping held by tests that read the source in CI.
 - Brad Paws client portal: serverless React 19 + Hono portal that replaced 5 to 15 hours a month of manual invoicing, reconciliation, and scheduling. Cut CPU per invoice PDF from 154 ms to 18 ms, recovering 4 months of failed invoice runs.
-- Claude booking agent: human approval on every write (95% approved as submitted), 98% of 1,249 eval cases passing every run (97% on untuned Sonnet), 0 unapproved writes in 5,418 eval turns, about 8x lower per-turn model cost.
+- Claude booking agent: human approval on every write through single-use, server-issued tokens (95% approved as submitted), 98% of 1,249 eval cases passing every run (97% on untuned Sonnet), 0 unapproved writes in 5,412 eval turns, graded on database state.
 - MCP server with a hand-built OAuth 2.1 + PKCE authorization server, stateless on serverless infrastructure.
 - MCP Auth Kit (open source): OAuth 2.1 + PKCE, rate limiting, scope-gated tools, two-phase confirmation.
 - Roadrunner (open source): Python/Django and PostgreSQL app matching eBird and iNaturalist observations to Strava activities.
