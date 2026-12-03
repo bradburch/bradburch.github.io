@@ -115,17 +115,17 @@ email: bradburch.jobs@gmail.com
               <span class="project-num">01</span>
               <div class="project-titles">
                 <h3>Brad Paws Client Portal</h3>
-                <p class="project-tagline">A React&nbsp;19 + Hono serverless portal that replaced 5 to 15 hours a month of manual invoicing, payment reconciliation, and scheduling for a live SF pet-care business.</p>
+                <p class="project-tagline">A React&nbsp;19 and Hono serverless portal that replaced 5 to 15 hours a month of manual invoicing, payment reconciliation, and scheduling.</p>
               </div>
               <span class="badge badge-live"><span class="b-dot"></span>Live</span>
             </div>
-            <p class="project-body">Runs unattended for Brad Paws, a live San Francisco pet-care business. It syncs four sources it does not control (Notion, Gmail, Venmo exports, and Google Calendar) into one booking and payment record.</p>
+            <p class="project-body">The scheduling, booking, and billing system for Brad Paws, a live San Francisco pet-care business with 30+ active clients. It syncs four sources it does not control (Notion, Gmail, Venmo exports, and Google Calendar) into one booking and payment record.</p>
             <div class="tags">
               <span class="tag">React Router 8</span><span class="tag">React 19</span><span class="tag">Hono</span><span class="tag">TypeScript</span><span class="tag">Serverless functions</span><span class="tag">SQLite</span><span class="tag">Key-value store</span><span class="tag">S3-compatible object storage</span><span class="tag">Message queues</span><span class="tag">Workflow orchestration</span><span class="tag">Recharts</span><span class="tag">Vitest</span><span class="tag">Playwright</span>
             </div>
             <div class="metrics">
               <div class="metric"><span class="val">30+</span><span class="key">active clients</span></div>
-              <div class="metric"><span class="val">5 to 15 hrs</span><span class="key">of manual work replaced / month</span></div>
+              <div class="metric"><span class="val">109 of 118</span><span class="key">overnight stays under-billed until per-night billing became the default</span></div>
               <div class="metric"><span class="val">154 ms to 18 ms</span><span class="key">CPU time per invoice PDF</span></div>
             </div>
             <div class="project-foot">
@@ -138,14 +138,14 @@ email: bradburch.jobs@gmail.com
             <div class="dive">
               <div class="subsystem">
                 <ul class="bullets">
-                  <li>Designed a TypeScript monorepo (<strong>portal, Hono API Worker, scheduled sync Worker, shared domain package</strong>) on serverless functions, SQLite, a key-value store, object storage, and workflow orchestration with <strong>no origin server</strong>. I chose serverless so there is nothing to scale or patch.</li>
-                  <li>Guarded against double-booked stays across <strong>four booking channels</strong> with an <strong>expiring lock</strong> (a TTL-bounded database lease) on the shared Google Calendar, since Calendar has no transactions, plus an overbooking re-check at approval.</li>
-                  <li>Stopped under-billing <strong>92% of overnight stays</strong> (109 of 118 charged as one night) by defaulting the invoicer to per-night billing, and billed month-crossing stays once, in the month they start.</li>
+                  <li>Prevented double-booked stays across <strong>four booking channels</strong>. Google Calendar has no transactions, so a <strong>TTL-bounded database lease</strong> serializes every booking write, and approval re-checks for overbooking.</li>
+                  <li>Replaced manual reconciliation with Venmo ingestion that needs no Venmo API: CSV uploads plus Gmail receipts accepted <strong>only when SPF or DKIM passes for venmo.com</strong>. Payments become idempotent events, and formats that would silently drop payments raise an alert.</li>
                   <li>Ended false delinquency flags by matching each payment to its <strong>closest booking</strong> instead of using date-based past-due logic, so a <strong>$40 payment no longer clears a $600 stay</strong> and prepayments count.</li>
-                  <li>Replaced manual payment reconciliation with Venmo ingestion that needs no Venmo API: <strong>CSV uploads and Gmail receipts accepted only when SPF or DKIM passes for venmo.com</strong>, normalized into idempotent events, with alerts on formats that would silently drop payments.</li>
-                  <li>Restored monthly client invoicing after diagnosing <strong>four months of truncated runs</strong> from CPU analytics (<strong>154 ms to 18 ms</strong> per PDF), then added completion markers and catch-up windows so missed months self-heal.</li>
-                  <li>Consolidated <strong>4 cron triggers into 1 hourly trigger</strong> running durable workflows keyed by the hour, so a double-fired cron runs once and never emails invoices twice.</li>
-                  <li>Added auth-failure, stuck-job, and invoice-completion alerting after <strong>3 silent integration failures</strong> each ran for weeks undetected.</li>
+                  <li>Stopped under-billing <strong>92% of overnight stays</strong> (109 of 118 charged as one night) by defaulting to per-night billing. Month-crossing stays bill once, in the month they start.</li>
+                  <li>Restored monthly invoicing after <strong>four months of truncated runs</strong>. CPU analytics showed a logo decoded on every invoice pushing the PDF job past the platform CPU limit. Resizing it cut CPU per invoice from <strong>154 ms to 18 ms</strong>.</li>
+                  <li>After silent integration failures ran for weeks undetected, added auth-failure, stuck-job, and invoice-completion alerts, plus completion markers and catch-up windows so missed months self-heal.</li>
+                  <li>Consolidated <strong>4 cron triggers into 1 hourly trigger</strong> running durable workflows keyed by the hour. A double-fired cron runs once, so no invoice is emailed twice.</li>
+                  <li>Designed a TypeScript monorepo (<strong>portal, Hono API Worker, scheduled sync Worker, shared domain package</strong>) on serverless functions, SQLite, a key-value store, object storage, and workflow orchestration. No origin server to scale or patch.</li>
                 </ul>
               </div>
             </div>
@@ -157,18 +157,18 @@ email: bradburch.jobs@gmail.com
               <span class="project-num">02</span>
               <div class="project-titles">
                 <h3>Pawservation Booking Platform</h3>
-                <p class="project-tagline">A multi-tenant booking platform for independent pet sitters, with paid plans, Stripe Connect payments, an AI assistant, and WhatsApp booking, on serverless infrastructure.</p>
+                <p class="project-tagline">A multi-tenant booking platform for independent pet sitters, with paid plans, Stripe Connect payments, an AI assistant, and WhatsApp booking.</p>
               </div>
               <span class="badge badge-live"><span class="b-dot"></span>Live</span>
             </div>
-            <p class="project-body">Booking, payments, and client messaging for pet sitters who do not have a developer, built from customer conversations and product feedback. Sitters sign up self-serve on Stripe Checkout ($15/mo or $29/mo) and install with one script tag or a hosted booking link. The paid tier adds <strong>Stripe Connect card payments</strong>, an AI assistant, and <strong>WhatsApp booking</strong>.</p>
+            <p class="project-body">Booking, payments, and client messaging for pet sitters who do not have a developer. Sitters sign up self-serve on Stripe Checkout and install with one script tag or a hosted booking link.</p>
             <div class="tags">
               <span class="tag">TypeScript</span><span class="tag">React</span><span class="tag">Hono</span><span class="tag">Serverless functions</span><span class="tag">SQLite</span><span class="tag">Stateful serverless</span><span class="tag">Key-value store</span><span class="tag">Stripe Connect</span><span class="tag">Stripe Checkout</span><span class="tag">WhatsApp Cloud API</span><span class="tag">Claude</span><span class="tag">Vercel AI SDK</span><span class="tag">MCP</span><span class="tag">Bot protection</span><span class="tag">Vite</span><span class="tag">Vitest</span><span class="tag">GitHub Actions</span>
             </div>
             <div class="metrics">
-              <div class="metric"><span class="val">97%</span><span class="key">of daily database writes traced to one sync statement and fixed</span></div>
-              <div class="metric"><span class="val">Idempotent</span><span class="key">card charging: ledger row first, one key per stay and amount</span></div>
-              <div class="metric"><span class="val">To the cent</span><span class="key">every dollar in an AI reply checked against tool output</span></div>
+              <div class="metric"><span class="val">56,424 of 58,121</span><span class="key">daily database writes traced to one sync statement and fixed</span></div>
+              <div class="metric"><span class="val">16</span><span class="key">staged migrations to replace the pricing model in place</span></div>
+              <div class="metric"><span class="val">52</span><span class="key">audited action types, each committed with the change it records</span></div>
             </div>
             <div class="project-foot">
               <div class="project-links">
@@ -180,17 +180,14 @@ email: bradburch.jobs@gmail.com
             <div class="dive">
               <div class="subsystem">
                 <ul class="bullets">
-                  <li>Built paid plans at $15/mo and $29/mo or $290/yr, priced against 20 to 25% marketplace commissions, on Stripe Checkout with a 30-day trial that starts without a card. Any billing event older than the last one applied is refused, so a late webhook cannot roll a plan back.</li>
-                  <li>Built an hourly card-charging job that writes its <strong>ledger row before calling Stripe</strong> and reuses <strong>one idempotency key per stay and amount</strong>, so a retry or an overlapping run reuses the same charge and a missed webhook is recorded by the job itself.</li>
-                  <li>Built card payments on <strong>each sitter's own Stripe Connect account</strong>: deposits, revocable saved-card consent, and an hourly post-stay auto-charge, with <strong>no platform fee</strong>.</li>
-                  <li>Made tenant scoping structural: all SQL lives in data modules that take the tenant first, and <strong>tests that read the source</strong> fail any query placed elsewhere.</li>
-                  <li>Made paid features <strong>fail closed</strong> with live entitlement checks over whole route groups. <strong>CI reads the route table</strong>, so any new ungated route fails the build.</li>
+                  <li>Fixed a race that left the last open place empty: simultaneous requests each counted the others, so all were refused. The re-check now counts only earlier rows by row id. A harness that <strong>pauses requests at named steps and replays seeded orderings</strong> pins the fix and surfaced three further races.</li>
+                  <li>Made tenant scoping and plan gating structural. All SQL lives in data modules that take the tenant first, and paid route groups check entitlements live and <strong>fail closed</strong>. Tests read the source and the route table, so a stray query or an ungated route fails the build.</li>
+                  <li>Built card payments on <strong>each sitter's own Stripe Connect account</strong> with no platform fee: deposits, revocable saved-card consent, and an hourly post-stay auto-charge. The job writes its <strong>ledger row before calling Stripe</strong> and reuses one idempotency key per stay and amount, so a retry or an overlapping run reuses the same charge.</li>
+                  <li>Redesigned two-way Google Calendar sync so a change made in Google <strong>only proposes</strong>: a moved or deleted event becomes a card the owner answers. Writes are ETag-conditional and confined to a marked block of the description, leaving the owner's notes intact.</li>
                   <li>Traced <strong>97% of daily database writes (56,424 of 58,121)</strong> to the 15-minute calendar reconcile rewriting unchanged rows and added a no-op guard, ahead of a 100,000/day platform cap.</li>
-                  <li>Redesigned two-way Google Calendar sync so a change made in Google <strong>only ever proposes</strong>: a moved or deleted event becomes a card the owner answers. Sync writes are conditional (ETag) and confined to a marked block of the event description, so an owner's own notes are never overwritten.</li>
-                  <li>Fixed a race that left the last open place empty: several simultaneous requests each counted the others, so all were refused. The re-check now counts only earlier rows by row id, pinned by a harness that <strong>pauses requests at named steps and replays seeded orderings</strong>, which surfaced three further races.</li>
                   <li>Replaced the pricing model in place through <strong>16 staged migrations</strong>: new columns were added and read first, and old ones dropped only once nothing read them.</li>
-                  <li>Recorded an audit trail across <strong>52 action types</strong> whose row commits in the same database batch as the change it describes, with a test that classifies every writer of an audited table.</li>
-                  <li>Added an email retry queue: failed sends are leased, retried with backoff for three days, and dropped when a newer notice about the same booking arrives.</li>
+                  <li>Built paid plans ($15/mo and $29/mo or $290/yr) on Stripe Checkout with a 30-day trial that needs no card, priced against 20 to 25% marketplace commissions. Billing events older than the last one applied are refused, so a late webhook cannot roll a plan back.</li>
+                  <li>Recorded an audit trail across <strong>52 action types</strong>. Each row commits in the same database batch as its change, and a test classifies every writer of an audited table.</li>
                 </ul>
               </div>
             </div>
@@ -202,19 +199,18 @@ email: bradburch.jobs@gmail.com
               <span class="project-num">03</span>
               <div class="project-titles">
                 <h3>Pawservation AI Chat Agent</h3>
-                <p class="project-tagline">A Claude Haiku 5.5 booking agent on web chat and WhatsApp. A human approves every request, and 95% are approved as submitted.</p>
+                <p class="project-tagline">A Claude Haiku 5.5 booking agent on web chat and WhatsApp. A human approves every request, and nearly all are approved as submitted.</p>
               </div>
               <span class="badge badge-live"><span class="b-dot"></span>Live</span>
             </div>
-            <p class="project-body">Clients book in plain language. The agent proposes, the client confirms, and the sitter approves in <strong>one tap</strong>. I designed it assuming a prompt injection eventually lands: a compromised turn can propose a change but cannot execute one, and the server rebuilds conversation history so a client cannot forge a tool result such as a $0 quote.</p>
+            <p class="project-body">Clients book in plain language. The agent proposes, the client confirms, and the sitter approves in <strong>one tap</strong>. Chat, WhatsApp, and the MCP server share one tool layer, so a booking rule written once holds on every channel. I designed it assuming a prompt injection eventually lands: a compromised turn can propose a change but cannot execute one, and the server rebuilds conversation history so a client cannot forge a tool result such as a $0 quote.</p>
             <div class="tags">
               <span class="tag">Claude Haiku 5.5</span><span class="tag">Vercel AI SDK v6</span><span class="tag">Prompt caching</span><span class="tag">LLM evals</span><span class="tag">WhatsApp Cloud API</span><span class="tag">Message queues</span><span class="tag">TypeScript</span><span class="tag">Hono</span><span class="tag">Serverless functions</span><span class="tag">SQLite</span>
             </div>
             <div class="metrics">
-              <div class="metric"><span class="val">98%</span><span class="key">of 1,249 eval cases passing every run (97% on untuned Sonnet)</span></div>
-              <div class="metric"><span class="val">1 tap</span><span class="key">sitter approval, 95% approved as submitted</span></div>
+              <div class="metric"><span class="val">98%</span><span class="key">of 1,249 eval cases passing all three runs</span></div>
               <div class="metric"><span class="val">0</span><span class="key">unapproved writes in 5,412 eval turns</span></div>
-              <div class="metric"><span class="val">14 to 31 of 31</span><span class="key">date-phrase cases after moving parsing into server code</span></div>
+              <div class="metric"><span class="val">14 of 31 to 31 of 31</span><span class="key">date-phrase cases after moving parsing from the model into server code</span></div>
             </div>
             <div class="project-foot">
               <div class="project-links">
@@ -225,17 +221,13 @@ email: bradburch.jobs@gmail.com
             <div class="dive">
               <div class="subsystem">
                 <ul class="bullets">
-                  <li>Shipped a customer-facing Claude Haiku 5.5 agent (Vercel AI SDK) on web chat and WhatsApp, plus a remote MCP server, all on <strong>one shared tool layer</strong> of 11 client capabilities, so a booking rule written once holds on every channel.</li>
-                  <li>Designed <strong>human-in-the-loop booking</strong> through one approval service: every write (20 closed actions) sits behind a server-rendered confirmation card and a <strong>single-use token claimed atomically in the database</strong> (20 concurrent redemptions produce one winner), and the sitter approves in one tap from an admin queue or WhatsApp.</li>
-                  <li>Layered cost controls (<strong>20 messages/hour, 50k tokens/day</strong>, per-user and global USD caps) and a circuit breaker at the agent layer, so it still protects downstream tools when the model is the thing misbehaving.</li>
-                  <li>Cut eval-run cost <strong>79%</strong> by restructuring the prompt into cached blocks, so about 95% of input tokens are read from cache.</li>
-                  <li>Benchmarked Claude Haiku against <strong>8 open-weight models</strong> on cost, latency, and accuracy before choosing the production model; 3 of the open models broke a booking-safety rule.</li>
-                  <li>Moved what the model kept getting wrong into server code: a <strong>fixed-grammar date-phrase parser</strong> took those cases from 14 to 31 of 31, same-day rules and night counts are checked on every reply, and server-built booking previews were right on 44 of 44 eligible turns.</li>
-                  <li>Added a deterministic, model-free <strong>reply filter</strong>: any sentence carrying a price, date, or "it's done" claim that no tool returned is dropped, and the reply falls back to server-written text.</li>
-                  <li>Reached <strong>98% of 1,249 eval cases</strong> (4 channels, 8 business-rule setups, each scenario run 3 times). Untuned Sonnet 5.5 scored 97% and open-weights gpt-oss-120b 62%; all 3 models made <strong>0 writes without a tap</strong> and 0 cross-tenant changes.</li>
-                  <li>Built a <strong>database-state grading harness</strong> that judges agents on rows written, not reply text. It caught 41 of 41 injected defects versus 4 before and exposed three change-booking bugs fixed within a day.</li>
-                  <li>Added a <strong>persona-cast evaluation</strong>: simulated customers pursue 27 goals over whole conversations, 10 runs each, graded on database rows. It caught a context change that made the model disown its own correct answers (31 of 270 runs, back to 9 after the rebuild).</li>
-                  <li>Gave sitters a <strong>9-tool WhatsApp admin agent</strong> (each change a one-tap preview with an audit row) and a human hand-off on all 3 AI channels in which the server, not the model, writes what the client is told.</li>
+                  <li>Routed every write (20 action types) through one approval service: a server-rendered confirmation card, then a <strong>single-use token claimed atomically in the database</strong>. 20 concurrent redemptions produce one winner. Sitters approve from an admin queue or WhatsApp.</li>
+                  <li>Built a <strong>database-state grading harness</strong> that judges agents on rows written, not reply text: 1,249 cases across 4 channels and 8 business-rule setups, three runs each. <strong>98% passed all three runs</strong> on what the client received. Untuned Sonnet 5.5 scored 97% and open-weights gpt-oss-120b 62%, and none of the three wrote without an approval or changed another tenant's data.</li>
+                  <li>Moved what the model kept getting wrong into server code. A <strong>fixed-grammar date-phrase parser</strong> took those cases from 14 to 31 of 31, and server-built booking previews were right on 44 of 44 eligible turns.</li>
+                  <li>Added a model-free <strong>reply filter</strong>: any sentence carrying a price, date, or "it's done" claim that no tool returned is dropped, and the reply falls back to server-written text.</li>
+                  <li>Added a second evaluation with simulated customers: they pursue 27 goals over whole conversations, 10 runs each, graded on database rows. It caught a context change that made the model disown its own correct answers (31 of 270 runs, back to the earlier level of 9 after the rebuild).</li>
+                  <li>Validated the production model, Claude Haiku, against <strong>8 open-weight models</strong> on cost, latency, and accuracy; 3 of them broke a booking-safety rule.</li>
+                  <li>Capped every model turn with a 30-second deadline, a fixed output limit, and daily budgets per business and per client. A failed turn counts against the platform's cap, never the customer's allowance.</li>
                 </ul>
               </div>
             </div>
@@ -247,18 +239,18 @@ email: bradburch.jobs@gmail.com
               <span class="project-num">04</span>
               <div class="project-titles">
                 <h3>Pawservation MCP Server</h3>
-                <p class="project-tagline">A standards-compliant Model Context Protocol server with OAuth 2.1 + PKCE, stateless on Workers V8.</p>
+                <p class="project-tagline">A remote Model Context Protocol server with a hand-built OAuth 2.1 + PKCE authorization server, stateless on Workers V8.</p>
               </div>
               <span class="badge badge-spec">Spec-strict</span>
             </div>
-            <p class="project-body">Clients book from their own Claude, Claude Desktop, Cursor, or any spec-compliant client. The MCP SDK supplies the protocol layer. I hand-built the <strong>OAuth 2.1 + PKCE authorization server</strong>, stateless across the Workers V8 fleet. MCP Auth Kit (below) is the open-source version of the auth and safety layer.</p>
+            <p class="project-body">Clients book from their own Claude, Claude Desktop, Cursor, or any spec-compliant client. The MCP SDK supplies the protocol layer; the <strong>authorization server is hand-built</strong>. MCP Auth Kit (below) is the open-source version of the auth and safety layer.</p>
             <div class="tags">
               <span class="tag">MCP spec</span><span class="tag">OAuth 2.1</span><span class="tag">PKCE (RFC 7636)</span><span class="tag">Hono</span><span class="tag">Cloudflare Workers</span>
             </div>
             <div class="metrics">
-              <div class="metric"><span class="val">RFC 7636</span><span class="key">hand-written PKCE</span></div>
-              <div class="metric"><span class="val">Stateless</span><span class="key">across the V8 fleet</span></div>
-              <div class="metric"><span class="val">CI on the target runtime</span><span class="key">Node-only bugs now fail the build</span></div>
+              <div class="metric"><span class="val">1 hour</span><span class="key">the most a leaked access token can be used</span></div>
+              <div class="metric"><span class="val">15 s</span><span class="key">bound on every request; a write still running is reported as outcome unknown</span></div>
+              <div class="metric"><span class="val">RFC 7636</span><span class="key">hand-written PKCE (S256)</span></div>
             </div>
             <div class="project-foot">
               <div class="project-links">
@@ -269,11 +261,10 @@ email: bradburch.jobs@gmail.com
             <div class="dive">
               <div class="subsystem">
                 <ul class="bullets">
-                  <li>Built the MCP booking server (<code>@modelcontextprotocol/sdk</code> v1.x, Streamable HTTP) on the chat agent's shared tool definitions plus a confirm tool, from one source of truth.</li>
-                  <li>Chose stateless per-request server instances to match the serverless isolate model, so there are no server-side sessions or stateful objects to run.</li>
+                  <li>Bounded every MCP request at <strong>15 seconds</strong>. A write still running at the bound is reported as "outcome unknown", never as failed, so an AI client is not told to retry a booking that may have landed.</li>
+                  <li>Limited a leaked access token to <strong>one hour of use</strong>: one-hour tokens, rotating refresh tokens, reuse detection that ends the grant, and a 90-day idle lapse.</li>
                   <li>Hand-wrote the <strong>OAuth 2.1 authorization server</strong> (S256, single-use codes, rotating hashed refresh tokens, dynamic client registration, SSRF-guarded metadata fetches, revocation that fails closed), with IP rate limiting and hashed-token audit logs.</li>
-                  <li>Limited a leaked token to <strong>one hour of use</strong>: access tokens that never expired became one-hour tokens with rotating refresh tokens, reuse detection that ends the grant, and a 90-day idle lapse.</li>
-                  <li>Bounded every MCP request at <strong>15 seconds</strong> and report a write still running at the bound as "outcome unknown", never as failed, so an AI client is not told to retry a booking that may have landed.</li>
+                  <li>Runs the MCP SDK (<code>@modelcontextprotocol/sdk</code> v1.x, Streamable HTTP) as stateless per-request instances on the chat agent's shared tool definitions plus a confirm tool, so there are no server-side sessions to run.</li>
                 </ul>
               </div>
             </div>
@@ -329,18 +320,13 @@ email: bradburch.jobs@gmail.com
             <div class="role-when">2022 to Present<span class="loc">San Francisco</span></div>
             <div>
               <div class="role-name"><a href="https://pawservation.com" target="_blank" rel="noopener">Pawservation</a><span class="role-title">Software Engineer</span></div>
-              <p class="role-desc">Multi-tenant booking, payments, and AI platform for pet-care businesses, running a live San Francisco pet-care business.</p>
+              <p class="role-desc">Multi-tenant booking, payments, and AI platform for pet-care businesses, running a live one in San Francisco.</p>
               <ul class="bullets">
-                <li>Designed, built, and run a multi-tenant booking platform in TypeScript on serverless functions and SQLite (React 19, a Hono REST API, scheduled jobs, object storage) behind a live San Francisco pet-care business: 60+ bookings a month for 30+ active clients, with over half now self-serve.</li>
-                <li>Shipped AI booking on four surfaces (web chat, WhatsApp, a remote MCP server, an owner's assistant) from one shared tool-calling layer on the Vercel AI SDK. Every AI-proposed write sits behind a server-rendered preview and a single-use token that is re-checked against live data when it is redeemed.</li>
-                <li>Built an eval harness that grades agents on database state, not reply text: 1,249 cases across four channels and eight business configurations, three runs each. 98% passed all three runs on what the client received, and none of three models wrote without an approval.</li>
-                <li>Enforced tenant scoping structurally: all SQL lives in data modules that take the tenant id first, and tests that read the source fail CI on a query placed elsewhere or a paid route left ungated. That check is what lets AI coding agents (Claude Code) ship changes safely.</li>
-                <li>Recovered 4 months of failed invoice runs: CPU analytics showed the PDF job being killed at the platform CPU limit by a logo decoded on every invoice. Resizing the asset cut CPU time per invoice 88%, from 154 ms to 18 ms.</li>
-                <li>Prevented double-booking across 4 booking channels with a TTL-bounded database lease that serializes every booking write, because the shared calendar has no transactions.</li>
-                <li>Made card charging safe to retry: an hourly job writes its ledger row before calling Stripe and reuses one idempotency key per stay and amount, so a retry or an overlapping run reuses the same charge.</li>
-                <li>Traced 97% of the account's daily database writes (56,424 of 58,121) to one sync statement rewriting unchanged rows every 15 minutes, and fixed it with a no-op guard.</li>
-                <li>Tied every bug report to its exact requests: one structured log line per request, a session label that authorizes nothing, and 30 days of queryable request rows written off the request path.</li>
-                <li>Closed a prompt-injection hole by rebuilding conversation history on the server from stored tool results, so a client can't forge a tool result such as a $0 quote.</li>
+                <li>Designed, built, and run a multi-tenant booking platform in TypeScript on serverless functions and SQLite (React 19, a Hono REST API, scheduled jobs, object storage). It handles 60+ bookings a month for 30+ active clients, over half self-serve.</li>
+                <li>Shipped AI booking on four surfaces (web chat, WhatsApp, a remote MCP server, an owner's assistant) from one shared tool-calling layer on the Vercel AI SDK. Every AI-proposed write needs a server-rendered preview and a single-use token re-checked against live data at redemption.</li>
+                <li>Built an eval harness that grades agents on database state, not reply text: 1,249 cases, three runs each. 98% passed all three runs on what the client received, and none of three models wrote without an approval.</li>
+                <li>Enforced tenant scoping in CI: tests read the source and fail on a query outside the tenant-first data modules or a paid route left ungated. That check lets AI coding agents (Claude Code) ship changes safely.</li>
+                <li>Tied every bug report to its exact requests: one structured log line per request and 30 days of queryable request rows written off the request path.</li>
                 </ul>
             </div>
           </div>
