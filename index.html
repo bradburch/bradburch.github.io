@@ -239,18 +239,18 @@ email: bradburch.jobs@gmail.com
               <span class="project-num">04</span>
               <div class="project-titles">
                 <h3>Pawservation MCP Server</h3>
-                <p class="project-tagline">A remote Model Context Protocol server with a hand-built OAuth 2.1 + PKCE authorization server, stateless on Workers V8.</p>
+                <p class="project-tagline">A remote Model Context Protocol server with an OAuth 2.1 + PKCE authorization server, stateless on Workers V8.</p>
               </div>
               <span class="badge badge-spec">Spec-strict</span>
             </div>
-            <p class="project-body">Clients book from their own Claude, Claude Desktop, Cursor, or any spec-compliant client. The MCP SDK supplies the protocol layer; the <strong>authorization server is hand-built</strong>. MCP Auth Kit (below) is the open-source version of the auth and safety layer.</p>
+            <p class="project-body">Clients book from their own Claude, Claude Desktop, Cursor, or any spec-compliant client. The MCP SDK supplies the protocol layer. MCP Auth Kit (below) is the open-source version of the auth and safety layer.</p>
             <div class="tags">
               <span class="tag">MCP spec</span><span class="tag">OAuth 2.1</span><span class="tag">PKCE (RFC 7636)</span><span class="tag">Hono</span><span class="tag">Cloudflare Workers</span>
             </div>
             <div class="metrics">
               <div class="metric"><span class="val">1 hour</span><span class="key">the most a leaked access token can be used</span></div>
               <div class="metric"><span class="val">15 s</span><span class="key">bound on every request; a write still running is reported as outcome unknown</span></div>
-              <div class="metric"><span class="val">RFC 7636</span><span class="key">hand-written PKCE (S256)</span></div>
+              <div class="metric"><span class="val">RFC 7636</span><span class="key">PKCE (S256)</span></div>
             </div>
             <div class="project-foot">
               <div class="project-links">
@@ -263,7 +263,7 @@ email: bradburch.jobs@gmail.com
                 <ul class="bullets">
                   <li>Bounded every MCP request at <strong>15 seconds</strong>. A write still running at the bound is reported as "outcome unknown", never as failed, so an AI client is not told to retry a booking that may have landed.</li>
                   <li>Limited a leaked access token to <strong>one hour of use</strong>: one-hour tokens, rotating refresh tokens, reuse detection that ends the grant, and a 90-day idle lapse.</li>
-                  <li>Hand-wrote the <strong>OAuth 2.1 authorization server</strong> (S256, single-use codes, rotating hashed refresh tokens, dynamic client registration, SSRF-guarded metadata fetches, revocation that fails closed), with IP rate limiting and hashed-token audit logs.</li>
+                  <li>Built the <strong>OAuth 2.1 authorization server</strong> (S256, single-use codes, rotating hashed refresh tokens, dynamic client registration, SSRF-guarded metadata fetches, revocation that fails closed), with IP rate limiting and hashed-token audit logs.</li>
                   <li>Runs the MCP SDK (<code>@modelcontextprotocol/sdk</code> v1.x, Streamable HTTP) as stateless per-request instances on the chat agent's shared tool definitions plus a confirm tool, so there are no server-side sessions to run.</li>
                 </ul>
               </div>
