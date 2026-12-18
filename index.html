@@ -223,7 +223,7 @@ email: bradburch.jobs@gmail.com
                 <ul class="bullets">
                   <li>Routed every write (20 action types) through one approval service: a server-rendered confirmation card, then a <strong>single-use token claimed atomically in the database</strong>. 20 concurrent redemptions produce one winner. Sitters approve from an admin queue or WhatsApp.</li>
                   <li>Built a <strong>database-state grading harness</strong> that judges agents on rows written, not reply text: 1,249 cases across 4 channels and 8 business-rule setups, three runs each. <strong>98% passed all three runs</strong> on what the client received. Untuned Sonnet 5.5 scored 97% and open-weights gpt-oss-120b 62%, and none of the three wrote without an approval or changed another tenant's data.</li>
-                  <li>Moved what the model kept getting wrong into server code. A <strong>fixed-grammar date-phrase parser</strong> took those cases from 14 to 31 of 31, and server-built booking previews were right on 44 of 44 eligible turns.</li>
+                  <li>Moved what the model kept getting wrong into server code. A <strong>closed date-phrase grammar</strong> that refuses ambiguous phrases and resolves in the business's time zone took those cases from 14 to 31 of 31, and server-built booking previews were right on 44 of 44 eligible turns.</li>
                   <li>Added a model-free <strong>reply filter</strong>: any sentence carrying a price, date, or "it's done" claim that no tool returned is dropped, and the reply falls back to server-written text.</li>
                   <li>Added a second evaluation with simulated customers: they pursue 27 goals over whole conversations, 10 runs each, graded on database rows. It caught a context change that made the model disown its own correct answers (31 of 270 runs, back to the earlier level of 9 after the rebuild).</li>
                   <li>Validated the production model, Claude Haiku, against <strong>8 open-weight models</strong> on cost, latency, and accuracy; 3 of them broke a booking-safety rule.</li>
@@ -263,7 +263,7 @@ email: bradburch.jobs@gmail.com
                 <ul class="bullets">
                   <li>Bounded every MCP request at <strong>15 seconds</strong>. A write still running at the bound is reported as "outcome unknown", never as failed, so an AI client is not told to retry a booking that may have landed.</li>
                   <li>Limited a leaked access token to <strong>one hour of use</strong>: one-hour tokens, rotating refresh tokens, reuse detection that ends the grant, and a 90-day idle lapse.</li>
-                  <li>Built the <strong>OAuth 2.1 authorization server</strong> (S256, single-use codes, rotating hashed refresh tokens, dynamic client registration, SSRF-guarded metadata fetches, revocation that fails closed), with IP rate limiting and hashed-token audit logs.</li>
+                  <li>Built a <strong>per-business OAuth 2.1 authorization server</strong>, since each business is its own issuer with grants stored beside its bookings (S256, single-use codes, rotating hashed refresh tokens, dynamic client registration, SSRF-guarded metadata fetches, revocation that fails closed), with IP rate limiting and hashed-token audit logs.</li>
                   <li>Runs the MCP SDK (<code>@modelcontextprotocol/server</code> v2, Streamable HTTP) as stateless per-request instances on the chat agent's shared tool definitions plus a confirm tool, so there are no server-side sessions to run.</li>
                 </ul>
               </div>
