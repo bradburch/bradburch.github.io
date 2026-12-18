@@ -125,7 +125,7 @@ email: bradburch.jobs@gmail.com
             </div>
             <div class="metrics">
               <div class="metric"><span class="val">30+</span><span class="key">active clients</span></div>
-              <div class="metric"><span class="val">109 of 118</span><span class="key">overnight stays under-billed until per-night billing became the default</span></div>
+              <div class="metric"><span class="val">109 of 118</span><span class="key">overnight bookings with no billing unit until per-night billing became the default</span></div>
               <div class="metric"><span class="val">154 ms to 18 ms</span><span class="key">CPU time per invoice PDF</span></div>
             </div>
             <div class="project-foot">
@@ -138,14 +138,14 @@ email: bradburch.jobs@gmail.com
             <div class="dive">
               <div class="subsystem">
                 <ul class="bullets">
-                  <li>Prevented double-booked stays across <strong>four booking channels</strong>. Google Calendar has no transactions, so a <strong>TTL-bounded database lease</strong> serializes every booking write, and approval re-checks for overbooking.</li>
+                  <li>Guarded against double-booked stays across <strong>four booking channels</strong>. Google Calendar has no transactions, so a <strong>TTL-bounded database lease</strong> serializes booking writes, and approval re-checks for overbooking.</li>
                   <li>Replaced manual reconciliation with Venmo ingestion that needs no Venmo API: CSV uploads plus Gmail receipts accepted <strong>only when SPF or DKIM passes for venmo.com</strong>. Payments become idempotent events, and formats that would silently drop payments raise an alert.</li>
                   <li>Ended false delinquency flags by matching each payment to its <strong>closest booking</strong> instead of using date-based past-due logic, so a <strong>$40 payment no longer clears a $600 stay</strong> and prepayments count.</li>
-                  <li>Stopped under-billing <strong>92% of overnight stays</strong> (109 of 118 charged as one night) by defaulting to per-night billing. Month-crossing stays bill once, in the month they start.</li>
+                  <li>Stopped multi-night stays billing as one night by defaulting to per-night billing (<strong>109 of 118</strong> overnight bookings had no billing unit). Month-crossing stays bill once, in the month they start.</li>
                   <li>Restored monthly invoicing after <strong>four months of truncated runs</strong>. CPU analytics showed a logo decoded on every invoice pushing the PDF job past the platform CPU limit. Resizing it cut CPU per invoice from <strong>154 ms to 18 ms</strong>.</li>
                   <li>After silent integration failures ran for weeks undetected, added auth-failure, stuck-job, and invoice-completion alerts, plus completion markers and catch-up windows so missed months self-heal.</li>
                   <li>Consolidated <strong>4 cron triggers into 1 hourly trigger</strong> running durable workflows keyed by the hour. A double-fired cron runs once, so no invoice is emailed twice.</li>
-                  <li>Designed a TypeScript monorepo (<strong>portal, Hono API Worker, scheduled sync Worker, shared domain package</strong>) on serverless functions, SQLite, a key-value store, object storage, and workflow orchestration. No origin server to scale or patch.</li>
+                  <li>Designed a TypeScript monorepo (<strong>portal and Hono API on one Worker, a scheduled sync Worker, a shared domain package</strong>) on serverless functions, SQLite, a key-value store, object storage, and workflow orchestration. No origin server to scale or patch.</li>
                 </ul>
               </div>
             </div>
@@ -181,13 +181,13 @@ email: bradburch.jobs@gmail.com
               <div class="subsystem">
                 <ul class="bullets">
                   <li>Fixed a race that left the last open place empty: simultaneous requests each counted the others, so all were refused. The re-check now counts only earlier rows by row id. A harness that <strong>pauses requests at named steps and replays seeded orderings</strong> pins the fix and surfaced three further races.</li>
-                  <li>Made tenant scoping and plan gating structural. All SQL lives in data modules that take the tenant first, and paid route groups check entitlements live and <strong>fail closed</strong>. Tests read the source and the route table, so a stray query or an ungated route fails the build.</li>
+                  <li>Made tenant scoping and plan gating structural. All SQL lives in data modules that take the tenant first, and paid route groups check entitlements live and <strong>fail closed</strong>. Tests read the source and the route table, so SQL outside the data modules or an ungated route fails the build.</li>
                   <li>Built card payments on <strong>each sitter's own Stripe Connect account</strong> with no platform fee: deposits, revocable saved-card consent, and an hourly post-stay auto-charge. The job writes its <strong>ledger row before calling Stripe</strong> and reuses one idempotency key per stay and amount, so a retry or an overlapping run reuses the same charge.</li>
                   <li>Redesigned two-way Google Calendar sync so a change made in Google <strong>only proposes</strong>: a moved or deleted event becomes a card the sitter answers. Writes are ETag-conditional and confined to a marked block of the description, leaving the sitter's notes intact.</li>
                   <li>Traced <strong>97% of daily database writes (56,424 of 58,121)</strong> to the 15-minute calendar reconcile rewriting unchanged rows and added a no-op guard, ahead of a 100,000/day platform cap.</li>
                   <li>Replaced the pricing model in place through <strong>16 staged migrations</strong>: new columns were added and read first, and old ones dropped only once nothing read them.</li>
                   <li>Built paid plans ($15/mo and $29/mo or $290/yr) on Stripe Checkout with a 30-day trial that needs no card, priced against 20 to 25% marketplace commissions. Billing events older than the last one applied are refused, so a late webhook cannot roll a plan back.</li>
-                  <li>Recorded an audit trail across <strong>52 action types</strong>. Each row commits in the same database batch as its change, and a test classifies every writer of an audited table.</li>
+                  <li>Recorded an audit trail across <strong>79 action types</strong>. Each row commits in the same database batch as its change, and a test classifies every writer of an audited table.</li>
                 </ul>
               </div>
             </div>
@@ -264,7 +264,7 @@ email: bradburch.jobs@gmail.com
                   <li>Bounded every MCP request at <strong>15 seconds</strong>. A write still running at the bound is reported as "outcome unknown", never as failed, so an AI client is not told to retry a booking that may have landed.</li>
                   <li>Limited a leaked access token to <strong>one hour of use</strong>: one-hour tokens, rotating refresh tokens, reuse detection that ends the grant, and a 90-day idle lapse.</li>
                   <li>Built the <strong>OAuth 2.1 authorization server</strong> (S256, single-use codes, rotating hashed refresh tokens, dynamic client registration, SSRF-guarded metadata fetches, revocation that fails closed), with IP rate limiting and hashed-token audit logs.</li>
-                  <li>Runs the MCP SDK (<code>@modelcontextprotocol/sdk</code> v1.x, Streamable HTTP) as stateless per-request instances on the chat agent's shared tool definitions plus a confirm tool, so there are no server-side sessions to run.</li>
+                  <li>Runs the MCP SDK (<code>@modelcontextprotocol/server</code> v2, Streamable HTTP) as stateless per-request instances on the chat agent's shared tool definitions plus a confirm tool, so there are no server-side sessions to run.</li>
                 </ul>
               </div>
             </div>
@@ -280,7 +280,7 @@ email: bradburch.jobs@gmail.com
               </div>
               <span class="badge badge-spec">Open source</span>
             </div>
-            <p class="project-body">OAuth 2.1 with PKCE, rate limiting, scope-gated tools, and two-phase confirmation on sensitive actions, with no opinion on tools, identity provider, or storage.</p>
+            <p class="project-body">OAuth 2.1 with PKCE, rate limiting, scope-gated tools, and two-phase confirmation on sensitive actions. Bring your own tools, user verification, and storage.</p>
             <div class="project-foot">
               <div class="project-links">
                 <a class="project-link" href="https://github.com/bradburch/mcp-auth-kit" target="_blank" rel="noopener">GitHub ↗</a>
@@ -294,7 +294,7 @@ email: bradburch.jobs@gmail.com
               <span class="project-num">06</span>
               <div class="project-titles">
                 <h3>Roadrunner</h3>
-                <p class="project-tagline">A multi-user Python/Django and PostgreSQL app that adds the nature you saw to your Strava activities, matching eBird and iNaturalist observations by time and location.</p>
+                <p class="project-tagline">A multi-user Python/Django and PostgreSQL app that adds the nature you saw to your Strava activities, matching eBird and iNaturalist observations by time.</p>
               </div>
               <span class="badge badge-spec">Open source</span>
             </div>
@@ -327,7 +327,7 @@ email: bradburch.jobs@gmail.com
                 <li>Shipped AI booking on four surfaces (web chat, WhatsApp, a remote MCP server, a sitter's assistant) from one shared tool-calling layer on the Vercel AI SDK. Every AI-proposed write needs a server-rendered preview and a single-use token re-checked against live data at redemption.</li>
                 <li>Built an eval harness that grades agents on database state, not reply text: 1,249 cases, three runs each. 98% passed all three runs on what the client received, and none of three models wrote without an approval.</li>
                 <li>Enforced tenant scoping in CI: tests read the source and fail on a query outside the tenant-first data modules or a paid route left ungated. That check lets AI coding agents (Claude Code) ship changes safely.</li>
-                <li>Tied every bug report to its exact requests: one structured log line per request and 30 days of queryable request rows written off the request path.</li>
+                <li>Tied every bug report to its exact requests: one structured log line per request and 30 days of queryable rows for every signed-in request, written off the request path.</li>
                 </ul>
             </div>
           </div>
