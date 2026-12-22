@@ -14,7 +14,7 @@ Looking for Software Engineer, Full Stack, or Product Engineer roles (selectivel
 
 ## Selected work
 
-- Pawservation booking platform: multi-tenant booking, payments, and AI platform for pet-care businesses, running a live San Francisco pet-care business with 30+ active clients and 60+ bookings a month. Retry-safe card charging (one idempotency key per stay and amount). Traced 97% of daily database writes to one sync statement and fixed it. Tenant scoping held by automated tests that read the source.
+- Pawservation booking platform: multi-tenant booking, payments, and AI platform for pet-care businesses, running a live San Francisco pet-care business with 30+ active clients and 60+ bookings a month. Retry-safe card charging (one idempotency key per stay and amount). Traced 97% of daily database writes to one calendar sync and fixed it. Tenant scoping held by automated tests that read the source.
 - Brad Paws client portal: serverless React 19 + Hono portal that moved over half of bookings to self-serve and replaced 5 to 15 hours a month of manual invoicing, reconciliation, and scheduling. Cut CPU per invoice PDF from 154 ms to 18 ms, recovering 4 months of failed invoice runs.
 - Claude booking agent: every AI-proposed change needs a single-use, server-issued token, and the sitter approves every new booking (nearly all approved as submitted), 98% of 1,249 eval cases passing every run (97% on untuned Sonnet), 0 unapproved writes in 5,412 eval turns, graded on database state.
 - Remote MCP server on the official SDK with OAuth 2.0 and PKCE, so clients can book from their own AI assistant.
