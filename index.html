@@ -200,11 +200,11 @@ email: bradburch.jobs@gmail.com
               <div class="subsystem">
                 <h4 class="subsystem-label">Engineering detail</h4>
                 <ul class="bullets">
-                  <li>Prevented double-booked stays across <strong>four booking channels</strong>. Google Calendar has no transactions, so a database lock serializes concurrent booking writes, and approval re-checks for overbooking.</li>
+                  <li>Guarded against double-booked stays across <strong>four booking channels</strong>. Google Calendar has no transactions, so a time-limited database lock serializes concurrent booking writes, and approval re-checks for overbooking.</li>
                   <li>Replaced manual reconciliation with Venmo ingestion that needs no Venmo API: CSV uploads plus Gmail receipts accepted <strong>only when SPF or DKIM passes for venmo.com</strong>.</li>
                   <li>Stopped payments from being recorded twice after Venmo changed its transaction ids. One validator now serves both import paths, and an id it does not recognize is held and reported.</li>
                   <li>Ended false delinquency flags by matching payments to charges by amount and nearest date, so a <strong>$40 payment no longer clears a $600 stay</strong> and prepayments count.</li>
-                  <li>Stopped under-billing <strong>92% of overnight stays</strong> (109 of 118 charged as one night) by defaulting to per-night billing. Month-crossing stays bill once, in the month they start.</li>
+                  <li>Stopped multi-night stays billing as one night by defaulting to per-night billing (<strong>109 of 118</strong> overnight bookings had no billing unit). Month-crossing stays bill once, in the month they start.</li>
                   <li>Restored monthly invoicing after four months of failed runs. A logo decoded on every invoice pushed the PDF job past the platform CPU limit; resizing it cut CPU per invoice from <strong>154 ms to 18 ms</strong>.</li>
                 </ul>
               </div>
@@ -251,7 +251,7 @@ email: bradburch.jobs@gmail.com
                   <li>Built an eval harness that grades agents on the database rows a conversation leaves, not on reply text: 1,249 cases across 4 channels and 8 business configurations, three runs each. <strong>98% passed all three runs</strong> on what the client received. Untuned Sonnet 5.5 scored 97% and open-weights gpt-oss-120b 62%, and none of the three wrote without an approval or changed another tenant's data.</li>
                   <li>Simulated customers with a second AI model that plays a persona and never sees the expected outcome. It caught a messaging agent booking the wrong walk option in 30 of 60 runs; after the fix, 0 of 60.</li>
                   <li>Separated product gains from grader fixes by re-grading saved transcripts: of 198 cases gained in one round, 96 came from the product and 102 from a corrected grader.</li>
-                  <li>Moved what the model kept getting wrong into server code. A <strong>fixed-grammar date-phrase parser</strong> took those cases from 14 to 31 of 31.</li>
+                  <li>Moved what the model kept getting wrong into server code. A <strong>closed date-phrase grammar</strong> that refuses ambiguous phrases and resolves in the business's time zone took those cases from 14 to 31 of 31.</li>
                   <li>Added a model-free <strong>reply filter</strong>: any sentence carrying a price, date, or "it's done" claim that no tool returned is dropped, and the reply falls back to server-written text.</li>
                   <li>Benchmarked Claude Haiku 4.5 against <strong>8 open-weight models</strong> on cost, latency, and accuracy; 3 of the open models broke a booking-safety rule.</li>
                   <li>Capped every model turn with a deadline, a fixed output limit, and daily budgets per business and per client.</li>
@@ -307,7 +307,7 @@ email: bradburch.jobs@gmail.com
               </div>
               <span class="badge badge-spec">Open source</span>
             </div>
-            <p class="project-body">For a developer who wants an MCP server that is safe to put in front of real users: OAuth 2.1 with PKCE, rate limiting, scope-gated tools, and two-phase confirmation on sensitive actions, with no opinion on tools, identity provider, or storage.</p>
+            <p class="project-body">For a developer who wants an MCP server that is safe to put in front of real users: OAuth 2.1 with PKCE, rate limiting, scope-gated tools, and two-phase confirmation on sensitive actions. Bring your own tools, user verification, and storage.</p>
             <div class="project-foot">
               <div class="project-links">
                 <a class="project-link" href="https://github.com/bradburch/mcp-auth-kit" target="_blank" rel="noopener">GitHub ↗</a>
@@ -321,7 +321,7 @@ email: bradburch.jobs@gmail.com
               <span class="project-num">06</span>
               <div class="project-titles">
                 <h3>Roadrunner</h3>
-                <p class="project-tagline">Adds the nature you saw to your Strava activities, matching eBird and iNaturalist observations by time and location. A multi-user Python/Django and PostgreSQL app.</p>
+                <p class="project-tagline">Adds the nature you saw to your Strava activities, matching eBird and iNaturalist observations by time. A multi-user Python/Django and PostgreSQL app.</p>
               </div>
               <span class="badge badge-spec">Public repo</span>
             </div>
